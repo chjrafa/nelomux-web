@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /crm/
+Disallow: /invitacion/
 Disallow: /ejemplos/
 Disallow: /manychat-respuestas.md
 

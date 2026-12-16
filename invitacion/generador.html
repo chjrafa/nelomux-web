@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Generador de invitaciones · Nelomux</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fuentes/fuentes.css">
+<style>
+:root{--bg:#000;--bg2:#0b0c10;--ink:#f3f5f9;--mute:#8a92a2;--dim:#555c6b;--line:#1c1f27;--line2:#2a2f3b;--or:#ff5b1f;
+--disp:"Playfair Display",serif;--logo:"Unbounded",sans-serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;padding:28px 20px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font:800 16px var(--logo);text-decoration:none;color:var(--ink)}
+.logo svg{width:28px}.logo b{color:var(--or)}
+.mono{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font:700 clamp(34px,5vw,58px)/1 var(--disp);text-transform:uppercase;margin:14px 0 14px}
+h1 em{font-style:normal;color:var(--or)}
+.lead{color:#c5cad4;max-width:62ch;margin-bottom:40px}
+.grid{display:grid;gap:22px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--line2);border-radius:22px;padding:26px;background:var(--bg2)}
+label{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.f{width:100%;background:#000;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;color:var(--ink);font:400 16px var(--sans);margin-bottom:18px}
+.f:focus{outline:none;border-color:var(--or)}
+.row{display:flex;align-items:center;border:1px solid var(--line2);border-radius:12px;margin-bottom:18px;overflow:hidden;background:#000}
+.row .f{border:0;margin:0;border-radius:0}
+.row span{padding:0 14px;color:var(--dim);font:500 14px var(--mono);white-space:nowrap}
+.hint{font-size:13px;color:var(--dim);margin:-10px 0 18px}
+.out{width:100%;background:#000;border:1px solid var(--line2);border-radius:12px;padding:14px;color:#d8dce4;font:400 15px/1.55 var(--sans);resize:vertical;margin-bottom:12px}
+.link{font:500 13px var(--mono);word-break:break-all;color:var(--or);background:#000;border:1px solid var(--line2);border-radius:12px;padding:14px;margin-bottom:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#000;font:600 14px var(--sans);cursor:pointer;text-decoration:none}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn:hover{background:var(--or);border-color:var(--or);color:#000}
+.btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:8px 12px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mute);font:500 13px var(--sans);cursor:pointer}
+.tab[aria-pressed=true]{border-color:var(--or);color:var(--ink)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#000;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .3s}
+.toast.on{transform:translateX(-50%)}
+ol.rules{margin:6px 0 0 18px;color:var(--mute);font-size:14px;display:grid;gap:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="./"><svg viewBox="0 0 48 48"><path d="M10 14H15C22.5 14 23 24 30 24M10 24H30M10 34H15C22.5 34 23 24 30 24M30 24H34" fill="none" stroke="#FF5B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="14" r="2.8" fill="#FF5B1F"/><circle cx="10" cy="24" r="2.8" fill="#FF5B1F"/><circle cx="10" cy="34" r="2.8" fill="#FF5B1F"/><circle cx="37" cy="24" r="4.8" fill="#FF5B1F"/></svg><span>NELO<b>MUX</b></span></a>
+    <span class="mono">Herramienta interna · setters</span>
+  </div>
+  <span class="mono">Generador</span>
+  <h1>Invitaciones <em>personalizadas</em></h1>
+  <p class="lead">Llena los datos del prospecto y copia el link y el mensaje. La invitación sale con su nombre, los problemas típicos de su rubro y su demo de nelomux.com metido dentro.</p>
+
+  <div class="grid">
+    <div class="card">
+      <label for="n">Nombre del negocio</label>
+      <input class="f" id="n" placeholder="Ej. JS Sport59">
+      <label for="t">Rubro</label>
+      <select class="f" id="t">
+        <option value="ropa">Ropa y accesorios</option>
+        <option value="comida">Comida y restaurantes</option>
+        <option value="gimnasio">Gimnasio y fitness</option>
+        <option value="servicios">Servicios (salón, barbería, agencia, clínica estética…)</option>
+        <option value="general">Otro / general</option>
+      </select>
+      <label for="d">Demo ya publicado (opcional)</label>
+      <div class="row"><span>https://</span><input class="f" id="d" placeholder="jssport59"><span>.nelomux.com</span></div>
+      <p class="hint">Solo el subdominio. Si no tiene demo, déjalo vacío y la invitación muestra casos reales.</p>
+      <label for="c">Contacto del prospecto</label>
+      <input class="f" id="c" placeholder="Nombre de la persona (opcional)">
+      <label for="w">WhatsApp del prospecto (opcional)</label>
+      <input class="f" id="w" inputmode="tel" placeholder="+58 414 123 4567">
+      <label for="s">Tu nombre (setter)</label>
+      <input class="f" id="s" placeholder="Ej. Andrea">
+    </div>
+
+    <div class="card">
+      <label>Link de la invitación</label>
+      <div class="link" id="link">—</div>
+      <div class="btns">
+        <button class="btn" id="cpLink">Copiar link</button>
+        <a class="btn g" id="open" target="_blank" rel="noopener">Ver como el cliente</a>
+      </div>
+      <label>Mensaje</label>
+      <div class="tabs" id="tabs">
+        <button class="tab" aria-pressed="true" data-k="0">Día 0 · WhatsApp</button>
+        <button class="tab" aria-pressed="false" data-k="1">Día 0 · DM Instagram</button>
+        <button class="tab" aria-pressed="false" data-k="2">Día 2 · Seguimiento</button>
+      </div>
+      <textarea class="out" id="msg" rows="9"></textarea>
+      <div class="btns">
+        <button class="btn" id="cpMsg">Copiar mensaje</button>
+        <a class="btn g" id="wa" target="_blank" rel="noopener" aria-disabled="true">Abrir en WhatsApp</a>
+      </div>
+      <label>Antes de enviar</label>
+      <ol class="rules">
+        <li>El negocio está operando y vende (mira sus últimas publicaciones).</li>
+        <li>Si pones demo, ábrelo y revisa que cargue con su marca.</li>
+        <li>Un mensaje por negocio. Nada de envíos masivos.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Copiado</div>
+<script>
+const BASE = location.hostname.endsWith("nelomux.com") ? new URL("./", location.href).href : "https://nelomux.com/invitacion/";
+const $ = s => document.querySelector(s);
+let k = 0;
+function slug(v){ return v.toLowerCase().replace(/^https?:\/\//,"").replace(/\.nelomux\.com.*$/,"").replace(/[^a-z0-9-]/g,""); }
+function build(){
+  const n = $("#n").value.trim(), t = $("#t").value, d = slug($("#d").value), s = $("#s").value.trim(), c = $("#c").value.trim();
+  const p = new URLSearchParams(); if(n) p.set("n",n); p.set("t",t); if(d) p.set("d",d); if(s) p.set("s",s);
+  const url = BASE + "?" + p.toString();
+  $("#link").textContent = n ? url : "Escribe el nombre del negocio";
+  $("#open").href = url;
+  const hola = "Hola" + (c ? " " + c : "") + ", ¿cómo estás?";
+  const quien = s ? "Soy " + s + ", del equipo de Nelomux." : "Te escribo del equipo de Nelomux.";
+  const nn = n || "tu negocio";
+  const demoTxt = d ? " Ya les armamos un demo con su marca, está dentro de la invitación." : "";
+  const M = [
+    hola + " " + quien + " Estuvimos viendo " + nn + " y lo seleccionamos para una entrevista de diagnóstico gratis con José Campos, nuestro fundador." + demoTxt + "\n\nAquí está la invitación: " + url + "\n\nSon 30 minutos y salen con un plan de 90 días para su negocio, trabajemos juntos o no. ¿Les interesa?",
+    hola + " " + quien + " Vimos el perfil de " + nn + " y nos gustó mucho lo que hacen. Lo seleccionamos para una entrevista de diagnóstico gratis con nuestro fundador." + demoTxt + "\n\nLes dejo la invitación privada: " + url,
+    hola + " Te escribo de nuevo por la invitación de Nelomux para " + nn + ", por si se te pasó. La entrevista con José es gratis y dura 30 minutos." + (d ? " El demo sigue en línea para que lo vean." : "") + "\n\n" + url + "\n\nSi no es el momento, me dices y no te escribo más."
+  ];
+  $("#msg").value = M[k];
+  const w = $("#w").value.replace(/\D/g,"");
+  const wa = $("#wa");
+  if (w.length >= 10) { wa.href = "https://wa.me/" + (w.startsWith("0") ? "58" + w.slice(1) : w) + "?text=" + encodeURIComponent($("#msg").value); wa.setAttribute("aria-disabled","false"); }
+  else { wa.removeAttribute("href"); wa.setAttribute("aria-disabled","true"); }
+}
+document.querySelectorAll("input,select").forEach(el => el.addEventListener("input", build));
+$("#msg").addEventListener("input", () => { const w=$("#w").value.replace(/\D/g,""); if(w.length>=10) $("#wa").href = "https://wa.me/" + (w.startsWith("0") ? "58"+w.slice(1) : w) + "?text=" + encodeURIComponent($("#msg").value); });
+$("#tabs").onclick = e => { const b = e.target.closest(".tab"); if(!b) return; k = +b.dataset.k; document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed", x===b)); build(); };
+function copy(txt){ navigator.clipboard.writeText(txt).then(()=>{ $("#toast").classList.add("on"); setTimeout(()=>$("#toast").classList.remove("on"),1400); }); }
+$("#cpLink").onclick = () => copy($("#open").href);
+$("#cpMsg").onclick = () => copy($("#msg").value);
+build();
+</script>
+</body>
+</html>

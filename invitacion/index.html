@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Invitación privada · Nelomux</title>
+<meta name="description" content="Invitación privada a una entrevista de diagnóstico con Nelomux.">
+<meta property="og:title" content="Tienes una invitación de Nelomux">
+<meta property="og:description" content="Entrevista de diagnóstico gratuita con José Campos, fundador de Nelomux.">
+<meta property="og:image" content="https://nelomux.com/invitacion/assets/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fuentes/fuentes.css">
+<style>
+:root{
+  --bg:#000;--bg2:#090a0e;--bg3:#0f1116;--ink:#f3f5f9;--mute:#8a92a2;--dim:#555c6b;
+  --line:#181b23;--line2:#2a2f3b;--or:#ff5b1f;--or-soft:rgba(255,91,31,.12);
+  --disp:"Playfair Display","Times New Roman",serif;--logo:"Unbounded","Arial Black",sans-serif;
+  --sans:"Instrument Sans",system-ui,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);--max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.or{color:var(--or)}
+h1,h2,h3.t{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:.98}
+h2{font-size:clamp(34px,5.4vw,68px);max-width:16ch}
+h2 em,h1 em{font-style:normal;color:var(--or)}
+.hero h1 em{display:block}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#c5cad4;max-width:60ch}
+section{position:relative;padding:clamp(80px,11vw,150px) 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;gap:28px;align-items:baseline;margin-bottom:clamp(36px,5vw,64px);flex-wrap:wrap}
+.sec-num{font:500 13px var(--mono);color:var(--or);letter-spacing:.1em;min-width:44px}
+.sec-head .lead{margin-top:18px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 26px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#000;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);background:var(--or);border-color:var(--or);color:#000}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn svg{width:16px;height:16px}
+
+/* barra */
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:linear-gradient(#000 40%,transparent);transition:background .3s}
+.bar.solid{background:rgba(0,0,0,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:800 17px var(--logo);letter-spacing:.02em}
+.logo svg{width:30px;height:30px}
+.logo b{color:var(--or);font-weight:800}
+.bar .tag{display:none}
+.bar .btn{padding:11px 18px;font-size:14px}
+@media(min-width:820px){.bar .tag{display:block}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 90px;border-top:0;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.ticket{display:inline-flex;align-items:center;gap:12px;padding:9px 16px 9px 10px;border:1px solid var(--line2);border-radius:999px;background:rgba(10,11,15,.7);backdrop-filter:blur(6px);margin-bottom:34px}
+.ticket i{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(255,91,31,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,91,31,0)}100%{box-shadow:0 0 0 0 rgba(255,91,31,0)}}
+.hero h1{font-size:clamp(44px,8.4vw,118px);max-width:13ch}
+.hero h1 .who{display:block;font-family:var(--sans);font-weight:500;text-transform:none;letter-spacing:0;font-size:clamp(18px,2vw,24px);color:var(--mute);margin-bottom:22px;line-height:1.3}
+.hero h1 .who b{color:var(--ink);font-weight:600}
+.hero .lead{margin:30px 0 40px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:clamp(20px,4vw,54px);margin-top:64px;flex-wrap:wrap}
+.hero .meta div{border-left:1px solid var(--line2);padding-left:16px}
+.hero .meta strong{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 var(--disp);text-transform:uppercase}
+.hero .meta span{font-size:14px;color:var(--mute)}
+
+/* cinta de marcas */
+.ribbon{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden;position:relative}
+.ribbon:before,.ribbon:after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2}
+.ribbon:before{left:0;background:linear-gradient(90deg,#000,transparent)}
+.ribbon:after{right:0;background:linear-gradient(-90deg,#000,transparent)}
+.ribbon .mono{text-align:center;margin-bottom:18px}
+.track{display:flex;gap:64px;width:max-content;animation:slide 38s linear infinite;align-items:center}
+.track img{height:40px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1) brightness(1.6);opacity:.7}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* demo */
+.demo-grid{display:grid;gap:clamp(36px,6vw,90px);align-items:center}
+@media(min-width:900px){.demo-grid{grid-template-columns:1.05fr .95fr}}
+.phone{position:relative;width:min(340px,82vw);aspect-ratio:9/18.6;margin:0 auto;border-radius:44px;border:1px solid var(--line2);background:#050608;padding:12px;box-shadow:0 40px 120px -30px rgba(255,91,31,.35),inset 0 0 0 6px #0c0d11}
+.phone iframe{width:100%;height:100%;border:0;border-radius:32px;background:#111}
+.phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#000;z-index:2}
+.checks{list-style:none;margin:30px 0 36px;display:grid;gap:14px}
+.checks li{display:flex;gap:14px;align-items:flex-start;color:#c5cad4}
+.checks li:before{content:"";flex:0 0 18px;height:18px;margin-top:4px;border-radius:50%;border:1.5px solid var(--or);background:radial-gradient(circle,var(--or) 3px,transparent 3.5px)}
+
+/* carta */
+.letter{display:grid;gap:clamp(30px,5vw,70px)}
+@media(min-width:900px){.letter{grid-template-columns:.8fr 1.2fr}}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:var(--bg3)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{font-size:clamp(18px,1.7vw,21px);line-height:1.7;color:#d3d7df}
+.note p+p{margin-top:20px}
+.sign{margin-top:34px;display:flex;align-items:center;gap:16px}
+.sign .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--or-soft);border:1px solid rgba(255,91,31,.4)}
+.sign .av svg{width:28px}
+.sign strong{display:block;font-weight:600}
+.sign span{font-size:14px;color:var(--mute)}
+
+/* diagnóstico */
+.pains{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+@media(min-width:720px){.pains{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.pains{grid-template-columns:repeat(3,1fr)}}
+.pain{background:var(--bg);padding:32px 28px;min-height:190px;transition:background .3s}
+.pain:hover{background:var(--bg2)}
+.pain .n{font:500 12px var(--mono);color:var(--or);margin-bottom:22px;display:block}
+.pain h3{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.pain p{color:var(--mute);font-size:15.5px}
+.vs{display:grid;gap:18px;margin-top:clamp(40px,5vw,64px)}
+@media(min-width:820px){.vs{grid-template-columns:1fr 1fr}}
+.col{border:1px solid var(--line2);border-radius:20px;padding:30px}
+.col.good{border-color:rgba(255,91,31,.45);background:linear-gradient(160deg,rgba(255,91,31,.08),transparent 60%)}
+.col h4{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px;color:var(--mute)}
+.col.good h4{color:var(--or)}
+.col ol{list-style:none;counter-reset:c;display:grid;gap:12px}
+.col li{counter-increment:c;display:flex;gap:12px;color:#c5cad4}
+.col li:before{content:counter(c,decimal-leading-zero);font:500 12px/1.9 var(--mono);color:var(--dim)}
+
+/* casos */
+.cases{display:grid;gap:22px}
+@media(min-width:820px){.cases{grid-template-columns:1fr 1fr}}
+.case{border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column;transition:border-color .3s,transform .4s}
+.case:hover{border-color:#3a404d;transform:translateY(-4px)}
+.case .shot{aspect-ratio:16/9;background:#07080b center/cover no-repeat;position:relative;border-bottom:1px solid var(--line)}
+.case .shot.type{display:grid;place-items:center;background:radial-gradient(circle at 70% 20%,rgba(255,91,31,.18),transparent 55%),#07080b}
+.case .shot.type .big{font:700 clamp(26px,3.4vw,40px)/1 var(--disp);text-transform:uppercase;text-align:center;padding:0 24px}
+.case .shot .chip{position:absolute;left:16px;top:16px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.75);border:1px solid var(--line2);padding:6px 10px;border-radius:999px}
+.case .body{padding:28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.case h3{font-size:22px;font-weight:600}
+.case p{color:var(--mute);font-size:15.5px}
+.case .facts{display:flex;gap:10px;flex-wrap:wrap}
+.case .facts span{font:500 12px var(--mono);padding:6px 10px;border-radius:8px;background:var(--bg3);border:1px solid var(--line);color:#c5cad4}
+.case .break{margin-top:auto;border-top:1px dashed var(--line2);padding-top:16px;font-size:15px;color:#c5cad4}
+.case .break b{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:6px}
+.case a.go{font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;gap:8px;align-items:center;color:var(--ink)}
+.case a.go:hover{color:var(--or)}
+
+/* pilares */
+.pillars{display:grid;gap:18px}
+@media(min-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}}
+.pillar{padding:34px 30px;border-radius:22px;border:1px solid var(--line2);position:relative;overflow:hidden}
+.pillar .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line2);margin-bottom:26px}
+.pillar .ic svg{width:22px;height:22px;stroke:var(--or)}
+.pillar h3{font:700 28px/1 var(--disp);text-transform:uppercase;margin-bottom:12px}
+.pillar>p{color:#c5cad4;margin-bottom:22px}
+.pillar dl{display:grid;gap:10px;font-size:15px}
+.pillar dt{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pillar dd{color:var(--mute);margin-bottom:6px}
+.pillar dd.y{color:var(--ink)}
+
+/* plan */
+.plan{position:relative;display:grid;gap:0}
+.plan:before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--or),var(--line2) 40%,var(--line2))}
+.step{display:grid;grid-template-columns:44px 1fr;gap:22px;padding:22px 0}
+.step .dot{width:43px;height:43px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);display:grid;place-items:center;font:500 12px var(--mono);color:var(--or);position:relative;z-index:1}
+.step .w{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.step h3{font-size:22px;font-weight:600;margin:4px 0 8px}
+.step p{color:var(--mute);max-width:62ch}
+@media(min-width:900px){.plan-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}.plan-wrap .sec-head{position:sticky;top:120px}}
+
+/* proceso */
+.process{display:grid;gap:18px;counter-reset:p}
+@media(min-width:900px){.process{grid-template-columns:repeat(3,1fr)}}
+.pstep{border-top:1px solid var(--or);padding-top:26px}
+.pstep .mono{color:var(--or)}
+.pstep h3{font-size:23px;font-weight:600;margin:14px 0 10px}
+.pstep p{color:var(--mute)}
+.gift{margin-top:clamp(40px,5vw,64px);border:1px solid rgba(255,91,31,.45);border-radius:24px;padding:clamp(28px,4vw,48px);display:grid;gap:26px;background:linear-gradient(130deg,rgba(255,91,31,.1),transparent 55%)}
+@media(min-width:900px){.gift{grid-template-columns:1.2fr .8fr;align-items:center}}
+.gift h3{font:700 clamp(28px,3.4vw,42px)/1 var(--disp);text-transform:uppercase}
+.gift ul{list-style:none;display:grid;gap:10px;color:#c5cad4}
+.gift li:before{content:"→ ";color:var(--or)}
+
+/* filtro */
+.fit{display:grid;gap:18px}
+@media(min-width:820px){.fit{grid-template-columns:1fr 1fr}}
+.fit .col li:before{content:"+";font:600 15px/1.5 var(--mono);color:var(--or)}
+.fit .col.no li:before{content:"—";color:var(--dim)}
+.promise{margin-top:22px;display:grid;gap:18px}
+@media(min-width:820px){.promise{grid-template-columns:repeat(3,1fr)}}
+.promise div{padding:24px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.promise strong{display:block;font-size:18px;margin-bottom:6px}
+.promise span{color:var(--mute);font-size:15px}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;padding:26px 44px 26px 0;font-size:clamp(18px,2vw,22px);font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-9px;border-right:1.5px solid var(--or);border-bottom:1.5px solid var(--or);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(-135deg);margin-top:-2px}
+.faq details p{color:var(--mute);padding:0 0 26px;max-width:70ch}
+
+/* agenda */
+.book{display:grid;gap:clamp(30px,5vw,70px)}
+@media(min-width:960px){.book{grid-template-columns:.9fr 1.1fr}}
+.panel{border:1px solid var(--line2);border-radius:24px;padding:clamp(22px,3vw,36px);background:var(--bg2)}
+.panel label{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.days,.slots{display:grid;gap:8px;margin-bottom:26px}
+.days{grid-template-columns:repeat(3,1fr)}
+@media(min-width:560px){.days{grid-template-columns:repeat(6,1fr)}}
+.slots{grid-template-columns:repeat(2,1fr)}
+@media(min-width:560px){.slots{grid-template-columns:repeat(4,1fr)}}
+.opt{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 8px;font:500 14px var(--sans);cursor:pointer;text-align:center;transition:border-color .2s,background .2s}
+.opt small{display:block;font:500 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.opt b{display:block;font-size:20px;font-weight:600}
+.opt:hover{border-color:#4a5060}
+.opt[aria-pressed=true]{border-color:var(--or);background:var(--or-soft)}
+.field{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:14px;padding:15px 16px;color:var(--ink);font:400 16px var(--sans);margin-bottom:18px}
+.field:focus{outline:none;border-color:var(--or)}
+.panel .btn{width:100%;justify-content:center}
+.panel .btn[disabled]{opacity:.35;pointer-events:none}
+.small{font-size:13px;color:var(--dim);margin-top:14px;text-align:center}
+
+/* pie */
+footer{border-top:1px solid var(--line);padding:56px 0 110px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer p{font-size:13px;color:var(--dim);max-width:60ch}
+.sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:45;display:flex;justify-content:center;transform:translateY(140%);transition:transform .4s}
+.sticky.on{transform:none}
+.sticky .btn{box-shadow:0 18px 50px -10px rgba(0,0,0,.9);width:100%;max-width:420px;justify-content:center}
+@media(min-width:900px){.sticky{display:none}}
+
+/* aparición */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.track{animation:none}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="Nelomux">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14H15C22.5 14 23 24 30 24M10 24H30M10 34H15C22.5 34 23 24 30 24M30 24H34" fill="none" stroke="#FF5B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="14" r="2.8" fill="#FF5B1F"/><circle cx="10" cy="24" r="2.8" fill="#FF5B1F"/><circle cx="10" cy="34" r="2.8" fill="#FF5B1F"/><circle cx="37" cy="24" r="4.8" fill="#FF5B1F"/></svg>
+    <span>NELO<b>MUX</b></span>
+  </a>
+  <span class="mono tag" data-txt="tag">Invitación privada</span>
+  <a class="btn" href="#agenda">Agendar entrevista</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="mux" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="ticket rv"><i></i><span class="mono" style="color:var(--ink)" data-txt="ticket">Pasaste a la etapa de selección</span></div>
+    <h1 class="rv">
+      <span class="who" data-txt="who">Invitación para <b>tu negocio</b></span>
+      Ya tienes clientes. <em>Te falta el sistema.</em>
+    </h1>
+    <p class="lead rv" data-txt="heroLead">Te seleccionamos para una entrevista de diagnóstico gratis con José Campos, fundador de Nelomux. En 30 minutos vemos dónde se te escapan ventas y salimos con un plan de 90 días hecho para tu negocio.</p>
+    <div class="ctas rv">
+      <a class="btn" href="#agenda">Agendar mi entrevista <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="#demo" id="heroDemo" hidden>Ver mi demo</a>
+      <a class="btn ghost" href="#casos" id="heroCases">Ver casos reales</a>
+    </div>
+    <div class="meta rv">
+      <div><strong>30 min</strong><span>Entrevista por videollamada</span></div>
+      <div><strong>90 días</strong><span>Para tener el sistema andando</span></div>
+      <div><strong>Gratis</strong><span>Te llevas el plan, trabajemos o no</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<div class="ribbon" aria-label="Marcas con las que hemos trabajado">
+  <p class="mono">Marcas con las que hemos trabajado</p>
+  <div class="track" id="track"></div>
+</div>
+
+<!-- 01 DEMO -->
+<section id="demo" hidden>
+  <div class="wrap demo-grid">
+    <div>
+      <div class="sec-head" style="display:block">
+        <span class="sec-num rv">01 · Tu demo</span>
+        <h2 class="rv" style="margin-top:18px">Lo hicimos <em>antes de hablar contigo</em></h2>
+      </div>
+      <p class="lead rv" data-txt="demoLead">Estudiamos tu Instagram y armamos esto con tu marca. No es una plantilla: es como se vería tu negocio con el primer pilar del sistema ya funcionando.</p>
+      <ul class="checks rv">
+        <li>Tus productos o servicios, ordenados y fáciles de elegir desde el teléfono.</li>
+        <li>Pedidos y consultas que te llegan armados al WhatsApp.</li>
+        <li>Un panel para que tú o tu equipo actualicen todo sin depender de nadie.</li>
+      </ul>
+      <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn ghost" id="demoOpen" href="#" target="_blank" rel="noopener">Abrir en pantalla completa</a>
+        <a class="btn" href="#agenda">Quiero el sistema completo</a>
+      </div>
+    </div>
+    <div class="phone rv"><iframe id="demoFrame" title="Demo de tu negocio" loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<!-- 02 FUNDADOR -->
+<section id="fundador">
+  <div class="wrap letter">
+    <div>
+      <span class="sec-num rv"><span class="n">02</span> · Antes de agendar</span>
+      <h2 class="rv" style="margin-top:18px">El talento <em>no es el problema</em></h2>
+      <div class="video rv" id="video" hidden style="margin-top:36px"></div>
+    </div>
+    <div class="note rv">
+      <p data-txt="letter1">Si estás leyendo esto es porque alguien de mi equipo vio tu negocio y pensó que valía la pena. Vendes, la gente te busca y tu producto gusta. Lo que casi siempre falla es lo que está detrás: pedidos que se pierden en el WhatsApp, un catálogo que nadie entiende, cuentas en una libreta y todo pasando por tus manos.</p>
+      <p>En Nelomux no hacemos posts bonitos ni te vendemos un paquete. Entramos a tu negocio, armamos el sistema completo (tu web o catálogo, la atención por WhatsApp e Instagram, el panel donde ves qué se vende y el contenido para atraer más gente) y te lo dejamos andando.</p>
+      <p>Trabajamos con pocas marcas a la vez porque cada sistema lo implemento yo mismo. Por eso empezamos con una entrevista: para ver si de verdad te podemos ayudar antes de hablar de dinero.</p>
+      <div class="sign">
+        <div class="av"><svg viewBox="0 0 48 48"><path d="M10 14H15C22.5 14 23 24 30 24M10 24H30M10 34H15C22.5 34 23 24 30 24M30 24H34" fill="none" stroke="#FF5B1F" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="24" r="4.8" fill="#FF5B1F"/></svg></div>
+        <div><strong>José Campos</strong><span>Fundador de Nelomux</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 DIAGNÓSTICO -->
+<section id="diagnostico">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num rv"><span class="n">03</span></span>
+      <div>
+        <h2 class="rv">Lo que frena <em>a un negocio como el tuyo</em></h2>
+        <p class="lead rv">Si te reconoces en tres o más de estos puntos, la entrevista te va a servir.</p>
+      </div>
+    </div>
+    <div class="pains" id="pains"></div>
+    <div class="vs">
+      <div class="col rv"><h4>Hoy</h4><ol>
+        <li>Publicas, te escriben, respondes uno por uno.</li>
+        <li>Mandas fotos sueltas o un PDF pesado.</li>
+        <li>Anotas el pedido a mano y confirmas el pago por capture.</li>
+        <li>A fin de mes no sabes bien qué se vendió ni cuánto quedó.</li>
+      </ol></div>
+      <div class="col good rv"><h4>Con el sistema Nelomux</h4><ol>
+        <li>El cliente entra a tu catálogo o web y elige solo.</li>
+        <li>El pedido te llega armado al WhatsApp, con el pago adjunto.</li>
+        <li>Las respuestas repetidas se contestan solas en WhatsApp e Instagram.</li>
+        <li>En tu panel ves ventas, stock y clientes desde el teléfono.</li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CASOS -->
+<section id="casos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num rv"><span class="n">04</span></span>
+      <div>
+        <h2 class="rv">Casos reales, <em>en vivo</em></h2>
+        <p class="lead rv">Sin números inflados: lo que construimos y el link para que lo pruebes tú mismo.</p>
+      </div>
+    </div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<!-- 05 PILARES -->
+<section id="pilares">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num rv"><span class="n">05</span></span>
+      <div>
+        <h2 class="rv">Un equipo, <em>cuatro pilares</em></h2>
+        <p class="lead rv">Cada pilar resuelve un cuello de botella. Juntos hacen que el negocio venda sin que todo pase por ti.</p>
+      </div>
+    </div>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<!-- 06 PLAN -->
+<section id="plan">
+  <div class="wrap plan-wrap">
+    <div class="sec-head" style="display:block">
+      <span class="sec-num rv"><span class="n">06</span> · El plan</span>
+      <h2 class="rv" style="margin-top:18px">90 días, <em>por fases</em></h2>
+      <p class="lead rv">Cada semana ves avances funcionando, no informes. El orden se ajusta a lo que más te duele hoy.</p>
+    </div>
+    <div class="plan" id="planSteps"></div>
+  </div>
+</section>
+
+<!-- 07 PROCESO -->
+<section id="proceso">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num rv"><span class="n">07</span></span>
+      <div>
+        <h2 class="rv">Cómo es <em>la selección</em></h2>
+        <p class="lead rv">La entrevista es en las dos direcciones: tú ves si te sirve y nosotros vemos si podemos darte resultados.</p>
+      </div>
+    </div>
+    <div class="process">
+      <div class="pstep rv"><span class="mono">Paso 1</span><h3>Agendas 30 minutos</h3><p>Eliges día y hora abajo. Te confirmamos por WhatsApp y te mandamos el link de la videollamada.</p></div>
+      <div class="pstep rv"><span class="mono">Paso 2</span><h3>Diagnóstico en vivo</h3><p>Revisamos juntos cómo vendes hoy: redes, WhatsApp, pedidos, cobros y números. Te decimos sin rodeos dónde se te escapan ventas.</p></div>
+      <div class="pstep rv"><span class="mono">Paso 3</span><h3>Segunda reunión, si hay encaje</h3><p>Solo si los dos lo vemos claro, te presentamos la propuesta con alcance, tiempos y precio. Si no, te quedas con el plan.</p></div>
+    </div>
+    <div class="gift rv">
+      <div>
+        <span class="mono or">Te lo llevas igual</span>
+        <h3 style="margin-top:14px">El Plan Nelomux <em class="or" style="font-style:normal">de tu negocio</em></h3>
+      </div>
+      <ul>
+        <li>Mapa de cómo te llegan y cómo se te van los clientes.</li>
+        <li>Las 3 mejoras con más impacto, en orden.</li>
+        <li>Qué herramientas usar y cuáles sobran.</li>
+        <li>Tu ruta de 90 días, aunque la hagas por tu cuenta.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FILTRO -->
+<section id="filtro">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num rv"><span class="n">08</span></span>
+      <div>
+        <h2 class="rv">Socios, <em>no una agencia más</em></h2>
+        <p class="lead rv">Para que esto funcione, tiene que encajar de los dos lados.</p>
+      </div>
+    </div>
+    <div class="fit">
+      <div class="col good rv"><h4>Es para ti si</h4><ol>
+        <li>Tu negocio ya está operando y vende todos los meses.</li>
+        <li>Te escriben más clientes de los que puedes atender bien.</li>
+        <li>Quieres dejar de hacerlo todo tú y tener números claros.</li>
+        <li>Puedes darnos 1 hora a la semana para decisiones y aprobaciones.</li>
+      </ol></div>
+      <div class="col no rv"><h4>No es para ti si</h4><ol>
+        <li>Todavía estás validando la idea o no tienes ventas.</li>
+        <li>Solo buscas a alguien que te haga posts.</li>
+        <li>Esperas resultados sin cambiar nada de cómo trabajas hoy.</li>
+        <li>Buscas la opción más barata del mercado.</li>
+      </ol></div>
+    </div>
+    <div class="promise">
+      <div class="rv"><strong>Ves antes de pagar</strong><span>Como ya viste: el demo va primero, la propuesta después.</span></div>
+      <div class="rv"><strong>Avances cada semana</strong><span>Cosas funcionando que puedes probar, no informes ni promesas.</span></div>
+      <div class="rv"><strong>Hablas con quien lo hace</strong><span>El sistema lo implementa José directamente, sin intermediarios.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num rv"><span class="n">09</span></span>
+      <h2 class="rv">Preguntas <em>de siempre</em></h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesite tu negocio, por eso el precio no está aquí. En la entrevista vemos el alcance; si hay encaje, en la segunda reunión te damos una propuesta cerrada, con precio y tiempos por escrito. La entrevista y el plan son gratis.</p></details>
+      <details><summary>¿Cuánto tiempo me va a quitar?</summary><p>La entrevista dura 30 minutos. Si trabajamos juntos, necesitamos cerca de una hora a la semana tuya para aprobar y decidir. Todo lo técnico lo hacemos nosotros.</p></details>
+      <details><summary>Ya me fue mal con otra agencia</summary><p>Es lo más común que escuchamos. La diferencia es que aquí ves el trabajo antes de pagar (tu demo lo demuestra) y cada semana tienes algo funcionando que puedes tocar.</p></details>
+      <details><summary>¿Son una agencia de redes?</summary><p>No. El contenido es uno de los cuatro pilares, no el producto. Lo que entregamos es el sistema con el que tu negocio vende y se administra.</p></details>
+      <details><summary>¿Necesito saber de tecnología?</summary><p>No. Todo se maneja desde el teléfono y te dejamos a ti o a tu equipo entrenados para usarlo.</p></details>
+      <details><summary>¿Y si no hay encaje?</summary><p>Te lo decimos en la misma llamada y te quedas con el Plan Nelomux para que avances por tu cuenta. Sin compromiso.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10 AGENDA -->
+<section id="agenda">
+  <div class="wrap book">
+    <div>
+      <span class="sec-num rv"><span class="n">10</span> · Agenda</span>
+      <h2 class="rv" style="margin-top:18px">Reserva <em>tu entrevista</em></h2>
+      <p class="lead rv" style="margin-top:22px">Elige el día y la hora que te queden mejor. Te confirmamos por WhatsApp en el día, con el link de la videollamada.</p>
+      <p class="mono rv" style="margin-top:28px" id="tz">Horario de Venezuela (UTC−4)</p>
+    </div>
+    <div class="panel rv">
+      <label>1 · Día</label>
+      <div class="days" id="days"></div>
+      <label>2 · Hora</label>
+      <div class="slots" id="slots"></div>
+      <label for="nm">3 · Tu nombre</label>
+      <input class="field" id="nm" autocomplete="name" placeholder="Nombre y apellido">
+      <button class="btn" id="bookBtn" disabled>Confirmar por WhatsApp
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.05 2a9.9 9.9 0 0 0-8.53 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.05 2zm5.8 14.06c-.25.69-1.43 1.33-2 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.62-2.98-1.29-4.93-4.29-5.08-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.03.97.3.15.5.22.57.35.07.12.07.71-.18 1.4z"/></svg>
+      </button>
+      <p class="small">Al confirmar se abre WhatsApp con tu solicitud lista para enviar.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="https://nelomux.com/?utm_source=invitacion&amp;utm_medium=pie" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14H15C22.5 14 23 24 30 24M10 24H30M10 34H15C22.5 34 23 24 30 24M30 24H34" fill="none" stroke="#FF5B1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="14" r="2.8" fill="#FF5B1F"/><circle cx="10" cy="24" r="2.8" fill="#FF5B1F"/><circle cx="10" cy="34" r="2.8" fill="#FF5B1F"/><circle cx="37" cy="24" r="4.8" fill="#FF5B1F"/></svg>
+      <span>NELO<b>MUX</b></span>
+    </a>
+    <p>Esta página es una invitación privada y no aparece en buscadores. Los casos mostrados son proyectos reales de Nelomux; los resultados de cada negocio dependen de su mercado, su producto y su ejecución. © <span id="yr"></span> Nelomux.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#agenda">Agendar mi entrevista</a></div>
+
+<script>
+/* ===== Configuración ===== */
+const CONFIG = {
+  whatsapp: "584146953882",          // número que recibe las solicitudes
+  videoYoutubeId: "",                 // cuando grabes el video, pon aquí el ID de YouTube (lo que va después de v=)
+  slots: ["10:00", "11:30", "15:00", "17:00"],
+  businessDays: 6
+};
+
+const RUBROS = {
+  ropa: {label:"tienda de ropa", pains:[
+    ["Tu catálogo vive en un Drive o un PDF","El cliente se cansa de pasar fotos y nunca llega a pedir."],
+    ["Respondes «¿precio?» todo el día","Las mismas preguntas te comen horas que no te pagan."],
+    ["No sabes qué tallas te quedan","El stock está en tu cabeza o en una libreta."],
+    ["Los pedidos se pierden en el chat","Entre audios y captures, alguno siempre se queda sin despachar."],
+    ["Dependes de que publiques","Si un día no subes historias, ese día no vendes."],
+    ["Todo pasa por ti","Ventas, cobros, envíos y contenido: no hay quien te reemplace."]]},
+  comida: {label:"restaurante", pains:[
+    ["El menú es una foto borrosa","El cliente pregunta todo antes de pedir y muchos se van."],
+    ["Los pedidos llegan desordenados","Extras, direcciones y pagos mezclados en el chat."],
+    ["Confirmar pagos es manual","Revisas captures uno por uno en hora pico."],
+    ["Te escriben fuera de horario","Y nadie les responde ni les dice cuándo abres."],
+    ["No sabes quién vuelve","No tienes registro de tus mejores clientes."],
+    ["Todo pasa por una sola persona","Si esa persona falta, el delivery se cae."]]},
+  gimnasio: {label:"gimnasio", pains:[
+    ["Los planes se explican por chat","Cada persona interesada te cuesta una conversación larga."],
+    ["Las mensualidades se cobran a mano","Nadie sabe bien quién está al día."],
+    ["Las inscripciones no tienen un lugar","Datos regados en papeles, chats y hojas sueltas."],
+    ["Los socios se van sin aviso","No hay seguimiento cuando alguien deja de venir."],
+    ["Las clases y horarios cambian","Y la información vieja sigue circulando."],
+    ["El dueño es el sistema","Si tú no estás, nadie tiene las respuestas."]]},
+  servicios: {label:"negocio de servicios", pains:[
+    ["Agendar te lleva diez mensajes","Ir y venir con horarios hasta que el cliente se enfría."],
+    ["No tienes dónde mostrar tu trabajo","Tu portafolio son historias destacadas viejas."],
+    ["Cotizas a mano cada vez","Y pierdes clientes mientras armas el presupuesto."],
+    ["Los interesados se quedan sin respuesta","Te escriben de noche o el fin de semana."],
+    ["No sabes de dónde viene cada cliente","Instagram, referidos, anuncios: todo mezclado."],
+    ["Todo pasa por ti","Vender, atender y hacer el trabajo a la vez."]]},
+  general: {label:"negocio", pains:[
+    ["Todo pasa por tu WhatsApp","Ventas, dudas y pedidos dependen de que tú contestes."],
+    ["Tu catálogo o web no vende solo","El cliente necesita preguntarte todo antes de comprar."],
+    ["Respondes lo mismo cien veces","Precio, horario, ubicación, métodos de pago."],
+    ["Los números no están claros","No sabes bien qué se vende, cuánto entra ni qué queda."],
+    ["El contenido es por inspiración","Publicas cuando puedes, no con un plan."],
+    ["No tienes quien te reemplace","Si te tomas una semana, el negocio se frena."]]}
+};
+
+const CASOS = [
+  {name:"Fire School de Venezuela", img:"assets/casos/fireschool.webp", chip:"Portal de alumnos",
+   text:"Sacamos sus registros de PowerPoint y los convertimos en un portal: cada alumno entra con su cédula y ve sus cursos y certificados, con código QR para que las empresas los verifiquen.",
+   facts:["4.234 alumnos","7.685 certificados","QR verificable"],
+   brk:["«Mis datos están muy desordenados»","Partimos de los archivos que ya tenían, no de cero."],
+   url:"https://alumnos.fireschool.com.ve"},
+  {name:"KHORA", img:"assets/casos/khora.webp", chip:"Catálogo + panel",
+   text:"Moda femenina en Caracas. Catálogo con su branding y 27 prendas de su Instagram. Ella carga precios y productos desde su panel y los pedidos le llegan al WhatsApp.",
+   facts:["27 prendas","Panel propio","Pedidos a WhatsApp"],
+   brk:["«No tengo tiempo de actualizar una web»","Ella lo maneja todo desde el teléfono, en minutos."],
+   url:"https://khora.nelomux.com"},
+  {name:"HSH Trade Limited", img:"", chip:"Sistema administrativo",
+   text:"Sistema administrativo integral a la medida, construido sobre sus procesos de calidad ISO 9001. Es el proyecto más grande de Nelomux y va por fases.",
+   facts:["Hecho a la medida","ISO 9001","Por fases"],
+   brk:["«Mi negocio es demasiado específico»","El sistema se adapta a tu proceso, no al revés."],
+   url:""},
+  {name:"K-Spicy", img:"assets/casos/kspicy.webp", chip:"Menú con pedidos",
+   text:"Comida coreana. Su menú en PDF se volvió un catálogo con los 15 productos y precios, donde el cliente arma el pedido y lo manda directo al WhatsApp del local.",
+   facts:["15 productos","Desde su PDF","Pedido armado"],
+   brk:["«Ya vendo bien por WhatsApp»","Ahora el pedido llega completo, sin ir y venir."],
+   url:"https://kspicy.nelomux.com"}
+];
+
+const PILARES = [
+  {t:"Presencia", d:"Tu web o catálogo con tu marca, rápido y pensado para comprar desde el teléfono.",
+   no:"El cliente te pregunta todo antes de comprar y la mitad se va.", si:"Lo primero es un lugar que venda por ti las 24 horas.",
+   ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>'},
+  {t:"Automatización", d:"WhatsApp e Instagram que responden, califican y te pasan al cliente listo para cerrar.",
+   no:"Contestas lo mismo cien veces y los mensajes de noche se pierden.", si:"Las respuestas repetidas no deberían costarte tiempo.",
+   ic:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 4v6h-6l2.3-2.3A5.5 5.5 0 1 0 17.5 12"/>'},
+  {t:"Sistema", d:"Panel con ventas, inventario y clientes. Ves tu negocio en números desde el teléfono.",
+   no:"Decides a ojo y no sabes qué producto te deja más.", si:"Lo que no se mide no se puede mejorar.",
+   ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+  {t:"Crecimiento", d:"Contenido con plan y anuncios que llevan gente a tu catálogo, no solo likes.",
+   no:"Publicas cuando te acuerdas y los anuncios no se convierten en ventas.", si:"El tráfico solo sirve si llega a un sistema que lo atiende.",
+   ic:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'}
+];
+
+const PLAN = [
+  ["Semana 1","Diagnóstico y plan","Revisamos tus números, tus redes y cómo atiendes hoy. Definimos qué se construye primero."],
+  ["Semanas 2–3","Presencia","Tu web o catálogo con tu marca, en vivo y probado con clientes reales."],
+  ["Semanas 4–6","Automatización","Atención por WhatsApp e Instagram: respuestas, pedidos armados y seguimiento."],
+  ["Semanas 7–9","Sistema","Panel de ventas, inventario y clientes. Tu equipo aprende a usarlo."],
+  ["Semanas 10–11","Crecimiento","Plan de contenido y anuncios apuntando al catálogo, con medición."],
+  ["Semana 12","Entrega","Revisamos resultados, ajustamos y te queda el sistema andando sin depender de nosotros."]
+];
+const LOGOS = ["fireschool","khora","hsh","olympia","kspicy","kaya","aylice","bookmedia","bycris","thingslank"];
+
+/* ===== Personalización por link ===== */
+const q = new URLSearchParams(location.search);
+const clean = s => (s||"").replace(/[<>]/g,"").trim().slice(0,60);
+const negocio = clean(q.get("n"));
+const rubro = RUBROS[q.get("t")] ? q.get("t") : "general";
+const demo = (q.get("d")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40);
+const setter = clean(q.get("s"));
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+if (negocio) {
+  document.title = "Invitación para " + negocio + " · Nelomux";
+  $('[data-txt="who"]').innerHTML = "Invitación privada para <b>" + esc(negocio) + "</b>";
+  $('[data-txt="tag"]').textContent = "Invitación · " + negocio;
+  $('[data-txt="heroLead"]').textContent = "Seleccionamos a " + negocio + " para una entrevista de diagnóstico gratis con José Campos, fundador de Nelomux. En 30 minutos vemos dónde se te escapan ventas y salimos con un plan de 90 días hecho para tu " + RUBROS[rubro].label + ".";
+}
+
+let sec = 1;
+if (demo) {
+  const url = "https://" + demo + ".nelomux.com";
+  $("#demo").hidden = false; $("#heroDemo").hidden = false; $("#heroCases").hidden = true;
+  $("#demoFrame").src = url; $("#demoOpen").href = url;
+  if (negocio) $('[data-txt="demoLead"]').textContent = "Estudiamos el Instagram de " + negocio + " y armamos esto con tu marca. No es una plantilla: es como se vería tu negocio con el primer pilar del sistema ya funcionando.";
+} else {
+  // sin demo: renumerar secciones 02→01, etc.
+  document.querySelectorAll(".sec-num .n").forEach(el => { el.textContent = String(+el.textContent - 1).padStart(2,"0"); });
+}
+
+if (CONFIG.videoYoutubeId) {
+  const v = $("#video"); v.hidden = false;
+  v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(CONFIG.videoYoutubeId) + '?rel=0" title="Mensaje de José Campos" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+}
+
+/* ===== Render ===== */
+$("#track").innerHTML = LOGOS.concat(LOGOS).map(l => '<img src="assets/logos/' + l + '.webp" alt="" loading="lazy">').join("");
+$("#pains").innerHTML = RUBROS[rubro].pains.map((p,i) => '<div class="pain rv"><span class="n">' + String(i+1).padStart(2,"0") + '</span><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div>').join("");
+$("#cases").innerHTML = CASOS.map(c => '<article class="case rv">' +
+  (c.img ? '<div class="shot" style="background-image:url(' + c.img + ')"><span class="chip">' + c.chip + '</span></div>'
+         : '<div class="shot type"><span class="chip">' + c.chip + '</span><span class="big">' + c.name + '</span></div>') +
+  '<div class="body"><h3>' + c.name + '</h3><p>' + c.text + '</p><div class="facts">' + c.facts.map(f=>'<span>'+f+'</span>').join("") + '</div>' +
+  '<div class="break"><b>Rompe la idea</b>' + c.brk[0] + ' → ' + c.brk[1] + '</div>' +
+  (c.url ? '<a class="go" href="' + c.url + '" target="_blank" rel="noopener">Probarlo en vivo ↗</a>' : '<span class="mono">Sistema privado del cliente</span>') +
+  '</div></article>').join("");
+$("#pillars").innerHTML = PILARES.map(p => '<div class="pillar rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p.ic + '</svg></div><h3>' + p.t + '</h3><p>' + p.d + '</p><dl><dt>Sin esto</dt><dd>' + p.no + '</dd><dt>Por eso</dt><dd class="y">' + p.si + '</dd></dl></div>').join("");
+$("#planSteps").innerHTML = PLAN.map((s,i) => '<div class="step rv"><span class="dot">' + String(i+1).padStart(2,"0") + '</span><div><span class="w">' + s[0] + '</span><h3>' + s[1] + '</h3><p>' + s[2] + '</p></div></div>').join("");
+$("#yr").textContent = new Date().getFullYear();
+
+/* ===== Agenda ===== */
+const DIAS = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"], MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+let pick = {day:null, slot:null};
+const days = []; const d0 = new Date(); d0.setDate(d0.getDate()+1);
+const FERIADOS = ["12-24","12-25","12-31","1-1"];
+while (days.length < CONFIG.businessDays) { if (d0.getDay()!==0 && d0.getDay()!==6 && !FERIADOS.includes((d0.getMonth()+1)+"-"+d0.getDate())) days.push(new Date(d0)); d0.setDate(d0.getDate()+1); }
+$("#days").innerHTML = days.map((d,i)=>'<button class="opt" type="button" aria-pressed="false" data-i="'+i+'"><small>'+DIAS[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+MESES[d.getMonth()]+'</small></button>').join("");
+$("#slots").innerHTML = CONFIG.slots.map(s=>'<button class="opt" type="button" aria-pressed="false" data-s="'+s+'"><b style="font-size:17px">'+s+'</b></button>').join("");
+function sel(box, btn){ box.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed", b===btn)); }
+$("#days").onclick = e => { const b=e.target.closest(".opt"); if(!b) return; sel($("#days"),b); pick.day=days[+b.dataset.i]; chk(); };
+$("#slots").onclick = e => { const b=e.target.closest(".opt"); if(!b) return; sel($("#slots"),b); pick.slot=b.dataset.s; chk(); };
+$("#nm").oninput = chk;
+function chk(){ $("#bookBtn").disabled = !(pick.day && pick.slot && $("#nm").value.trim().length>1); }
+$("#bookBtn").onclick = () => {
+  const d = pick.day, fecha = DIAS[d.getDay()] + " " + d.getDate() + " de " + MESES[d.getMonth()];
+  let msg = "Hola José, soy " + $("#nm").value.trim();
+  if (negocio) msg += ", de " + negocio;
+  msg += ". Recibí la invitación de Nelomux y quiero agendar mi entrevista de diagnóstico para el " + fecha + " a las " + pick.slot + " (hora de Venezuela).";
+  if (setter) msg += " Me contactó " + setter + ".";
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+};
+
+/* ===== Interacciones ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12, rootMargin:"0px 0px -40px"});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+addEventListener("scroll", () => {
+  $("#bar").classList.toggle("solid", scrollY > 40);
+  const a = $("#agenda").getBoundingClientRect().top;
+  $("#sticky").classList.toggle("on", scrollY > innerHeight*.8 && a > innerHeight*.6);
+}, {passive:true});
+
+/* ===== Fondo: líneas del mux que convergen ===== */
+(() => {
+  const c = $("#mux"), x = c.getContext("2d"); let w, h, t = 0, dpr = Math.min(devicePixelRatio||1, 2);
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const N = 26, lines = Array.from({length:N}, (_,i) => ({y:(i+.5)/N, ph:Math.random()*6.28, sp:.25+Math.random()*.5}));
+  function rs(){ w = c.clientWidth; h = c.clientHeight; c.width = w*dpr; c.height = h*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  addEventListener("resize", rs); rs();
+  function frame(){
+    x.clearRect(0,0,w,h);
+    const fx = w > 900 ? w*.82 : w*.9, fy = w > 900 ? h*.5 : h*.1;
+    lines.forEach((l,i) => {
+      const y0 = l.y*h, mid = w*.45;
+      x.beginPath(); x.moveTo(-10, y0);
+      x.bezierCurveTo(mid, y0, mid*1.05, fy, fx, fy);
+      const near = 1 - Math.abs(l.y - fy/h);
+      x.strokeStyle = "rgba(255,255,255," + (.035 + near*.05) + ")"; x.lineWidth = 1; x.stroke();
+      const p = ((t*l.sp*.06 + l.ph) % 1);
+      const u = 1-p, bx = u*u*u*-10 + 3*u*u*p*mid + 3*u*p*p*mid*1.05 + p*p*p*fx, by = u*u*u*y0 + 3*u*u*p*y0 + 3*u*p*p*fy + p*p*p*fy;
+      x.beginPath(); x.arc(bx, by, 1.6, 0, 6.28); x.fillStyle = "rgba(255,91,31," + (.35 + .65*p) + ")"; x.fill();
+    });
+    const g = x.createRadialGradient(fx,fy,0,fx,fy,140); g.addColorStop(0,"rgba(255,91,31,.55)"); g.addColorStop(1,"rgba(255,91,31,0)");
+    x.fillStyle = g; x.beginPath(); x.arc(fx,fy,140,0,6.28); x.fill();
+    x.beginPath(); x.arc(fx,fy,9,0,6.28); x.fillStyle = "#FF5B1F"; x.fill();
+    t++; if (!still) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
